@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trading Platform - Live NSE Data</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <h3>Connecting to NSE...</h3>
+                <p>Loading live market data for 330+ stocks...</p>
+            </div>
+        </div>
+
+        <!-- Live NSE Indicator -->
+        <div class="live-indicator" id="liveIndicator">
+            <div class="live-indicator-content">
+                <div class="live-dot"></div>
+                <span class="live-text">LIVE NSE</span>
+                <span class="live-status" id="liveStatus">Updated: 0s ago</span>
+            </div>
+        </div>
+
+        <!-- Market Status Banner -->
+        <div class="market-status-banner" id="marketStatus">
+            <div class="status-content">
+                <span class="status-indicator" id="statusIndicator">🟢</span>
+                <span class="status-text" id="statusText">MARKET OPEN - Live Trading</span>
+                <span class="countdown" id="countdown">Closes in: 6h 28m</span>
+            </div>
+        </div>
+
+        <!-- Header & Navigation -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-chart-line"></i>
+                        <span>AI Trading Pro</span>
+                    </div>
+                    <nav class="nav">
+                        <button class="nav-btn active" data-page="dashboard">
+                            <i class="fas fa-home"></i>
+                            Dashboard
+                        </button>
+                        <button class="nav-btn" data-page="stocks">
+                            <i class="fas fa-list"></i>
+                            All Stocks
+                        </button>
+                        <button class="nav-btn" data-page="ai-picks">
+                            <i class="fas fa-robot"></i>
+                            AI Picks
+                        </button>
+                        <button class="nav-btn" data-page="calculator">
+                            <i class="fas fa-calculator"></i>
+                            Position Calculator
+                        </button>
+                        <button class="nav-btn" data-page="calendar">
+                            <i class="fas fa-calendar"></i>
+                            Holiday Calendar
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Dashboard Page -->
+                <div class="page active" id="dashboard">
+                    <div class="page-header">
+                        <h1>Live Market Dashboard</h1>
+                        <p class="page-subtitle">Real-time NSE data with AI analysis for 330+ stocks</p>
+                    </div>
+                    
+                    <!-- Market Indices -->
+                    <div class="indices-grid">
+                        <div class="index-card">
+                            <div class="index-header">
+                                <h3>NIFTY 50</h3>
+                                <span class="index-change positive" id="niftyChange">+0.25%</span>
+                            </div>
+                            <div class="index-value" id="niftyValue">24,425.50</div>
+                            <div class="index-change-value positive" id="niftyChangeValue">+60.35</div>
+                            <div class="live-pulse"></div>
+                        </div>
+                        <div class="index-card">
+                            <div class="index-header">
+                                <h3>SENSEX</h3>
+                                <span class="index-change positive" id="sensexChange">+0.31%</span>
+                            </div>
+                            <div class="index-value" id="sensexValue">80,125.40</div>
+                            <div class="index-change-value positive" id="sensexChangeValue">+248.90</div>
+                            <div class="live-pulse"></div>
+                        </div>
+                        <div class="index-card">
+                            <div class="index-header">
+                                <h3>BANK NIFTY</h3>
+                                <span class="index-change positive" id="bankniftyChange">+0.18%</span>
+                            </div>
+                            <div class="index-value" id="bankniftyValue">55,102.25</div>
+                            <div class="index-change-value positive" id="bankniftyChangeValue">+98.40</div>
+                            <div class="live-pulse"></div>
+                        </div>
+                    </div>
+
+                    <!-- Market Movers -->
+                    <div class="movers-section">
+                        <div class="movers-grid">
+                            <div class="mover-card">
+                                <h4>Top Gainers</h4>
+                                <div id="topGainers" class="mover-list">Loading...</div>
+                            </div>
+                            <div class="mover-card">
+                                <h4>Top Losers</h4>
+                                <div id="topLosers" class="mover-list">Loading...</div>
+                            </div>
+                            <div class="mover-card">
+                                <h4>Most Active</h4>
+                                <div id="mostActive" class="mover-list">Loading...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="totalStocks">330+</div>
+                                <div class="stat-label">Live Stocks</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="buyRecommendations">247</div>
+                                <div class="stat-label">BUY Signals</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📈</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="gainersCount">134</div>
+                                <div class="stat-label">Gainers Today</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🏭</div>
+                            <div class="stat-info">
+                                <div class="stat-value">44</div>
+                                <div class="stat-label">Sectors</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Top Picks Section -->
+                    <div class="section">
+                        <h2>AI Top Picks - Live Prices</h2>
+                        <div id="topPicksContainer" class="stocks-grid"></div>
+                    </div>
+                </div>
+
+                <!-- All Stocks Page -->
+                <div class="page" id="stocks">
+                    <div class="page-header">
+                        <h1>All Stocks - Live NSE Data</h1>
+                        <p class="page-subtitle">Complete database with real-time prices and AI analysis</p>
+                    </div>
+                    
+                    <div class="controls">
+                        <div class="search-container">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="stockSearch" placeholder="Search stocks by symbol or name...">
+                        </div>
+                        <select id="sectorFilter" class="form-control">
+                            <option value="">All Sectors (44)</option>
+                        </select>
+                        <select id="recommendationFilter" class="form-control">
+                            <option value="">All Recommendations</option>
+                            <option value="STRONG BUY">STRONG BUY</option>
+                            <option value="BUY">BUY</option>
+                            <option value="HOLD">HOLD</option>
+                            <option value="AVOID">AVOID</option>
+                        </select>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="stocks-table">
+                            <thead>
+                                <tr>
+                                    <th onclick="sortTable('symbol')">Symbol <i class="fas fa-sort"></i></th>
+                                    <th onclick="sortTable('name')">Name <i class="fas fa-sort"></i></th>
+                                    <th onclick="sortTable('sector')">Sector <i class="fas fa-sort"></i></th>
+                                    <th onclick="sortTable('price')">Live Price <i class="fas fa-sort"></i></th>
+                                    <th onclick="sortTable('change_pct')">Change % <i class="fas fa-sort"></i></th>
+                                    <th onclick="sortTable('volume')">Volume <i class="fas fa-sort"></i></th>
+                                    <th onclick="sortTable('recommendation')">AI Signal <i class="fas fa-sort"></i></th>
+                                    <th onclick="sortTable('ai_score')">AI Score <i class="fas fa-sort"></i></th>
+                                </tr>
+                            </thead>
+                            <tbody id="stocksTableBody">
+                                <tr><td colspan="8" style="text-align: center; padding: 20px;">Loading live data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination-container" id="paginationContainer">
+                        <div class="pagination-info">
+                            Showing <span id="showingStart">0</span> - <span id="showingEnd">0</span> of <span id="totalCount">0</span> stocks
+                        </div>
+                        <div class="pagination-controls">
+                            <button class="btn btn--outline" id="prevPage" onclick="changePage(-1)">Previous</button>
+                            <span id="pageNumbers"></span>
+                            <button class="btn btn--outline" id="nextPage" onclick="changePage(1)">Next</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Picks Page -->
+                <div class="page" id="ai-picks">
+                    <div class="page-header">
+                        <h1>AI Picks - Live Analysis</h1>
+                        <p class="page-subtitle">Real-time BUY/STRONG BUY recommendations with live pricing</p>
+                    </div>
+                    <div id="aiPicksContainer" class="ai-picks-grid">
+                        <div style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                            Loading live AI picks...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Position Calculator Page -->
+                <div class="page" id="calculator">
+                    <div class="page-header">
+                        <h1>Position Calculator - Live Prices</h1>
+                        <p class="page-subtitle">Calculate positions using real-time NSE prices</p>
+                    </div>
+                    
+                    <div class="calculator-container">
+                        <div class="calculator-form card">
+                            <h3>Position Sizing Parameters</h3>
+                            <div class="form-group">
+                                <label class="form-label">Capital Amount (₹)</label>
+                                <input type="number" id="capitalInput" class="form-control" placeholder="Enter your capital" min="100" value="100000">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Risk Percentage: <span id="riskValue">2%</span></label>
+                                <input type="range" id="riskSlider" class="risk-slider" min="1" max="5" value="2" step="0.5">
+                                <div class="risk-labels">
+                                    <span>1%</span>
+                                    <span>Conservative</span>
+                                    <span>Aggressive</span>
+                                    <span>5%</span>
+                                </div>
+                            </div>
+                            <button class="btn btn--primary" id="calculateBtn">Calculate with Live Prices</button>
+                        </div>
+
+                        <div class="results-container" id="resultsContainer" style="display: none;">
+                            <div class="results-header">
+                                <h3>Recommended Positions (Live Prices)</h3>
+                                <button class="btn btn--secondary" id="downloadBtn">
+                                    <i class="fas fa-download"></i>
+                                    Download CSV
+                                </button>
+                            </div>
+                            <div class="table-container">
+                                <table class="position-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Stock</th>
+                                            <th>Entry Price</th>
+                                            <th>Shares</th>
+                                            <th>Investment</th>
+                                            <th>Target 1</th>
+                                            <th>Target 2</th>
+                                            <th>Stop Loss</th>
+                                            <th>Potential Profit</th>
+                                            <th>Risk:Reward</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="positionTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Holiday Calendar Page -->
+                <div class="page" id="calendar">
+                    <div class="page-header">
+                        <h1>Market Calendar 2025</h1>
+                        <p class="page-subtitle">NSE/BSE trading holidays and important dates</p>
+                    </div>
+                    
+                    <div class="calendar-container">
+                        <div class="holiday-grid" id="holidayGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
